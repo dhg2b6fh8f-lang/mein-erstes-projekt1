@@ -90,42 +90,29 @@ a { color: var(--petrol); text-underline-offset: .2em; text-decoration-thickness
 .nav a:not(.btn):hover { color: var(--band-fg) !important; text-decoration: underline; }
 .nav .btn { min-height: 40px; padding: 7px 16px; }
 
-.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 40px 96px; }
+.hero { display: block; padding-block: 72px 80px; }
 .hero > * { min-width: 0; }
-.hero h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); font-stretch: 100%; font-weight: 900; letter-spacing: -0.025em; line-height: 1; }
+.hero h1 { font-size: clamp(2.4rem, 6.4vw, 5rem); font-stretch: 112%; font-weight: 900; letter-spacing: -0.025em; line-height: 1; }
 .hero-copy { display: grid; gap: 28px; }
-.hero-copy .lead { font-size: 1.2rem; color: var(--band-muted); max-width: 44ch; }
+.hero-copy .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--band-muted); max-width: 52ch; }
 .hero-copy .lead b { color: var(--band-fg); font-weight: 600; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.facts { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--band-line); display: flex; flex-wrap: wrap; gap: 6px 0; font-size: .95rem; color: var(--band-muted); }
-.facts li { padding-right: 16px; margin-right: 16px; border-right: 1px solid var(--band-line); }
-.facts li:last-child { border-right: 0; margin-right: 0; }
-.facts b { color: var(--band-fg); font-weight: 600; }
-
-/* Signatur: der Weg einer Anfrage, in fünf einfachen Schritten. Die Linie zeichnet sich beim Laden. */
-.flow { margin: 0; background: var(--band-fg); color: #132024; border-radius: var(--r-sm); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55); padding: 26px 26px 22px; }
-.flow-h { font-size: 1.15rem; font-weight: 800; margin-bottom: 18px; }
-.flow ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
-.flow ol::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: #b9cbc8; transform-origin: top; }
-.flow li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
-.flow .ic { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid #0f6a66; color: #0f6a66; display: grid; place-items: center; position: relative; z-index: 1; }
-.flow .ic svg { width: 22px; height: 22px; }
-.flow .done .ic { background: #0f6a66; color: #fff; }
-.flow .tx b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
-.flow .tx small { display: block; font-size: .86rem; color: #56666b; line-height: 1.35; }
-.flow .tag { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: var(--signal); color: #1b1600; white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) {
-  .flow ol::before { animation: draw 1.6s var(--ease) .3s both; }
-  .flow li { animation: step .7s var(--ease) both; animation-delay: calc(var(--i) * 260ms + 300ms); }
-  @keyframes draw { from { transform: scaleY(0); } to { transform: none; } }
-  @keyframes step { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-}
 
 /* Helle Abschnitte */
 section.block { padding-block: 96px; }
 .alt { background: var(--surface); }
 .head { display: grid; gap: 14px; max-width: 660px; margin-bottom: 44px; }
 .head p { font-size: 1.1rem; }
+
+/* Leistungen: sechs Bereiche */
+.svcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+.svc { display: grid; gap: 10px; align-content: start; padding: 28px 28px 32px 0; border-bottom: 1px solid var(--line); }
+.svc:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid var(--line); }
+.svc ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: .95rem; }
+.svc li::marker { color: var(--petrol); }
+.trust { list-style: none; margin: 0; padding: 22px 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--band-line); }
+.trust li { display: grid; gap: 2px; align-content: start; font-size: .92rem; color: var(--band-muted); }
+.trust b { color: var(--band-fg); font-weight: 600; font-size: 1rem; }
 
 /* Lösungen: Problem links, Lösung rechts, je Produkt gruppiert */
 .fixgroup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; padding-block: 28px 8px; border-top: 1.5px solid var(--ink); }
@@ -181,15 +168,6 @@ section.block { padding-block: 96px; }
 .more strong { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.3rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .note { margin-top: 18px; color: var(--steel); font-size: .92rem; }
 
-/* Vorher / Nachher als Gegenüberstellung je Zeile */
-.ba { border-top: 1.5px solid var(--ink); }
-.ba-row { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
-.ba-head { padding-block: 10px; font-size: .8rem; font-weight: 600; color: var(--steel); }
-.ba-row .was { color: var(--steel); text-decoration: line-through; text-decoration-color: rgba(86, 102, 107, .45); text-decoration-thickness: 1.5px; }
-.ba-row .ist { font-weight: 600; }
-.ba-row svg { width: 28px; height: 28px; color: var(--petrol); justify-self: center; }
-.ba-head span:nth-child(2) { visibility: hidden; }
-
 /* Fragen */
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: start; }
 .faq-grid .head { position: sticky; top: 32px; margin: 0; }
@@ -240,6 +218,10 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
 .privacy-body h4 { margin: 10px 0 0; font-size: .95rem; color: var(--ink); }
 
 @media (max-width: 960px) {
+  .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .svc:nth-child(2n) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero, .contact, .faq-grid { grid-template-columns: 1fr; gap: 44px; }
   .faq-grid .head { position: static; }
   .packages { grid-template-columns: 1fr; }
@@ -249,10 +231,10 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
   .entry { grid-template-columns: 1fr; }
   .nav a:not(.btn) { display: none; }
   section.block, .contact { padding-block: 64px; }
-  .hero { padding-block: 16px 64px; }
-  .flow { padding: 22px 18px 18px; }
-  .flow li { grid-template-columns: 44px minmax(0, 1fr); }
-  .flow .tag { grid-column: 2; justify-self: start; margin-top: -8px; }
+  .svcs { grid-template-columns: 1fr; }
+  .svc:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .svc { padding-right: 0; }
+  .hero { padding-block: 40px 56px; }
   .fixgroup { grid-template-columns: 1fr; gap: 12px; }
   .fix li { grid-template-columns: 1fr; gap: 6px; }
   .fix svg { transform: rotate(90deg); width: 18px; height: 18px; }
@@ -266,11 +248,6 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
   .run td[data-l]::before { content: attr(data-l) ": "; color: var(--steel); font-weight: 400; }
   .run td small { display: inline; margin-left: 6px; }
   .run caption { display: block; width: auto; }
-  .facts { display: grid; gap: 4px; }
-  .facts li { border-right: 0; margin-right: 0; padding-right: 0; }
-  .ba-row { grid-template-columns: 1fr; gap: 4px; }
-  .ba-row svg { justify-self: start; transform: rotate(90deg); width: 20px; height: 20px; }
-  .ba-head { display: none; }
 }
 </style>
 </head>
@@ -289,6 +266,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
         <span translate="no">look-eight</span>
       </a>
       <nav class="nav" aria-label="Seitennavigation">
+        <a href="#leistungen">Leistungen</a>
         <a href="#loesungen">Lösungen</a>
         <a href="#ablauf">Ablauf</a>
         <a href="#angebote">Preise</a>
@@ -299,54 +277,45 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
 
     <div class="hero" id="start">
       <div class="hero-copy">
-        <h1>Jira, Confluence und Co. so eingerichtet, dass Ihr Team sie gern nutzt.</h1>
-        <p class="lead"><b>Wir richten Atlassian-Produkte ein, räumen bestehende auf und begleiten Ihr Team.</b> Jira, Confluence und Jira Service Management für Maschinenbau und technischen Mittelstand, zum Festpreis.</p>
+        <h1>Atlassian, einfach eingerichtet.</h1>
+        <p class="lead">Wir richten Jira, Confluence und Jira Service Management für den Mittelstand ein und räumen bestehende Systeme auf. Zum Festpreis.</p>
         <div class="actions">
-          <a class="btn btn-go" href="#kontakt">Erstgespräch vereinbaren</a>
-          <a class="btn" href="#loesungen">Was wir lösen</a>
+          <a class="btn btn-go" href="#kontakt">Kostenloses Erstgespräch</a>
+          <a class="btn" href="#leistungen">Leistungen ansehen</a>
         </div>
-        <ul class="facts" aria-label="Das Wichtigste in Kürze">
-          <li>Festpreise ab <b class="num">249&nbsp;€</b></li>
-          <li>Vor Ort im Ruhrgebiet oder online</li>
-          <li>Spezialisiert auf Atlassian</li>
-        </ul>
       </div>
-
-      <figure class="flow" aria-labelledby="flow-h">
-        <h2 id="flow-h" class="flow-h">Beispiel Jira Service Management: So läuft eine Kundenanfrage</h2>
-        <ol>
-          <li style="--i:0">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span class="tx"><b>Kunde meldet sich</b><small>per Mail, Telefon oder Formular</small></span>
-          </li>
-          <li style="--i:1">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-            <span class="tx"><b>Alles landet an einer Stelle</b><small>keine Zettel, kein Suchen in Postfächern</small></span>
-          </li>
-          <li style="--i:2">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-            <span class="tx"><b>Die richtige Person ist zuständig</b><small>sofort klar, wer sich kümmert</small></span>
-          </li>
-          <li style="--i:3">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
-            <span class="tx"><b>Mit Frist und Erinnerung</b><small>nichts bleibt liegen</small></span>
-            <span class="tag">z.&nbsp;B. bis 16&nbsp;Uhr</span>
-          </li>
-          <li style="--i:4" class="done">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span>
-            <span class="tx"><b>Erledigt</b><small>und alle sehen den aktuellen Stand</small></span>
-          </li>
-        </ol>
-      </figure>
     </div>
+    <ul class="trust" aria-label="Das Wichtigste in Kürze">
+      <li><b>Spezialisiert</b><span>auf Atlassian-Produkte</span></li>
+      <li><b>Festpreise</b><span>ab 249&nbsp;€, vorher bekannt</span></li>
+      <li><b>Vor Ort oder online</b><span>Ruhrgebiet und ganz NRW</span></li>
+      <li><b>Persönlich</b><span>ein fester Ansprechpartner</span></li>
+    </ul>
   </div>
 </div>
 
 <main id="inhalt">
+  <section class="block alt" id="leistungen" aria-labelledby="leistungen-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="leistungen-h">Unsere Leistungen</h2>
+        <p class="muted">Alles rund um die Atlassian-Produkte, von der ersten Einrichtung bis zum laufenden Betrieb.</p>
+      </div>
+      <div class="svcs">
+        <article class="svc"><h3>Jira</h3><p class="muted">Projekte, Abläufe und Boards so eingerichtet, dass Ihr Team sie versteht und gern nutzt.</p><ul><li>Einrichtung neuer Projekte</li><li>Aufräumen gewachsener Systeme</li><li>Berechtigungen und Rollen</li></ul></article>
+        <article class="svc"><h3>Confluence</h3><p class="muted">Ein Wissensspeicher, in dem man findet, was man sucht.</p><ul><li>Struktur und Bereiche je Team</li><li>Vorlagen und Startseiten</li><li>Veraltete Seiten aufräumen</li></ul></article>
+        <article class="svc"><h3>Jira Service Management</h3><p class="muted">Alle Kundenanfragen an einem Ort, mit Zuständigkeit und Frist.</p><ul><li>Kundenportal und E-Mail-Kanal</li><li>Fristen nach Geschäftszeiten</li><li>Benachrichtigungen, die ankommen</li></ul></article>
+        <article class="svc"><h3>Automationen und Lizenzen</h3><p class="muted">Weniger Handarbeit und keine Kosten für ungenutzte Zugänge.</p><ul><li>Automationsregeln prüfen und bauen</li><li>Inaktive Nutzer finden</li><li>Passenden Tarif wählen</li></ul></article>
+        <article class="svc"><h3>Umzug in die Cloud</h3><p class="muted">Atlassian beendet Data Center am 28. 3. 2029. Wir planen den Umzug mit Ihnen.</p><ul><li>Bestandsaufnahme und Plan</li><li>Umzug Schritt für Schritt</li><li>Schulung danach</li></ul></article>
+        <article class="svc"><h3>Schulungen</h3><p class="muted">Kurze, praxisnahe Schulungen für Ihr Team und die Leitung.</p><ul><li>Anwenderschulung je Rolle</li><li>Spickzettel zum Nachschlagen</li><li>Hilfe in den ersten Wochen</li></ul></article>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="loesungen" aria-labelledby="loesungen-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="loesungen-h">Was wir in Jira, Confluence und Co. für Sie lösen</h2>
+        <h2 id="loesungen-h">Typische Probleme, die wir lösen</h2>
         <p class="muted">Die häufigsten Probleme, die Unternehmen mit Atlassian-Produkten haben, und was wir dagegen tun.</p>
       </div>
       <div class="fixgroup">
@@ -461,22 +430,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
     </div>
   </section>
 
-  <section class="block alt" aria-labelledby="beispiel-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="beispiel-h">Service-Anfragen vorher und nachher</h2>
-        <p class="muted">Typischer Ablauf in einem technischen Betrieb, zur Veranschaulichung. Kein Kundenprojekt.</p>
-      </div>
-      <div class="ba">
-        <div class="ba-row ba-head" aria-hidden="true"><span>Vorher</span><span></span><span>Nachher</span></div>
-        <div class="ba-row"><span class="was"><span class="sr">Vorher: </span>Anfragen in drei Postfächern und am Telefon</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Ein Eingang für alle Anfragen</span></div>
-        <div class="ba-row"><span class="was">Stand nur durch Nachfragen bekannt</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Jeder Fall mit Zuständigkeit und Frist</span></div>
-        <div class="ba-row"><span class="was">Leitung merkt Probleme erst bei Beschwerden</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Übersicht für die Leitung auf einen Blick</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="fragen" aria-labelledby="fragen-h">
+  <section class="block alt" id="fragen" aria-labelledby="fragen-h">
     <div class="wrap faq-grid">
       <div class="head">
         <h2 id="fragen-h">Häufige Fragen</h2>
