@@ -102,28 +102,23 @@ a { color: var(--petrol); text-underline-offset: .2em; text-decoration-thickness
 .facts li:last-child { border-right: 0; margin-right: 0; }
 .facts b { color: var(--band-fg); font-weight: 600; }
 
-/* Signatur: die Störtafel. Verstreute Anfragen ordnen sich zu einer Tafel mit Zuständigkeit und Frist. */
-.board { background: var(--band-fg); color: #132024; border-radius: var(--r-sm); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55); overflow: hidden; font-size: .92rem; }
-.board-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; padding: 14px 18px 12px; background: #e2ecea; border-bottom: 2px solid #132024; }
-.board-head b { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.05rem; letter-spacing: .01em; }
-.board-head span { font-size: .8rem; color: #56666b; }
-.board-cols, .row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 7.5em 6.5em; gap: 12px; align-items: center; padding: 0 18px; }
-.board-cols { font-size: .75rem; font-weight: 600; color: #56666b; padding-block: 8px; border-bottom: 1px solid #c9d5d3; }
-.row { padding-block: 12px; border-bottom: 1px solid #d6dedd; background: var(--band-fg); }
-.row:last-child { border-bottom: 0; }
-.row svg { width: 20px; height: 20px; color: #0f6a66; }
-.row .what { font-weight: 600; line-height: 1.3; }
-.row .from { display: block; font-weight: 400; font-size: .8rem; color: #56666b; }
-.row .who { color: #2b3a3e; font-size: .86rem; }
-.row .due { justify-self: start; font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: var(--signal); color: #1b1600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.row .due.ok { background: transparent; color: #0b4a46; padding-inline: 0; }
-.row .due.ok::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0f6a66; margin-right: 6px; vertical-align: 1px; }
-.board-foot { padding: 10px 18px 12px; font-size: .78rem; color: #56666b; border-top: 1px solid #c9d5d3; background: #e2ecea; }
+/* Signatur: der Weg einer Anfrage, in fünf einfachen Schritten. Die Linie zeichnet sich beim Laden. */
+.flow { margin: 0; background: var(--band-fg); color: #132024; border-radius: var(--r-sm); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55); padding: 26px 26px 22px; }
+.flow-h { font-size: 1.15rem; font-weight: 800; margin-bottom: 18px; }
+.flow ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
+.flow ol::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: #b9cbc8; transform-origin: top; }
+.flow li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.flow .ic { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid #0f6a66; color: #0f6a66; display: grid; place-items: center; position: relative; z-index: 1; }
+.flow .ic svg { width: 22px; height: 22px; }
+.flow .done .ic { background: #0f6a66; color: #fff; }
+.flow .tx b { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.flow .tx small { display: block; font-size: .86rem; color: #56666b; line-height: 1.35; }
+.flow .tag { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: var(--signal); color: #1b1600; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .row { animation: settle 1.2s var(--ease) both; animation-delay: calc(var(--i) * 150ms + 250ms); position: relative; z-index: 1; }
-  .row .due, .row .who { animation: stamp .45s var(--ease) both; animation-delay: calc(var(--i) * 150ms + 1.3s); }
-  @keyframes settle { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); } to { transform: none; box-shadow: none; } }
-  @keyframes stamp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .flow ol::before { animation: draw 1.6s var(--ease) .3s both; }
+  .flow li { animation: step .7s var(--ease) both; animation-delay: calc(var(--i) * 260ms + 300ms); }
+  @keyframes draw { from { transform: scaleY(0); } to { transform: none; } }
+  @keyframes step { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
 
 /* Helle Abschnitte */
@@ -248,11 +243,9 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
   .nav a:not(.btn) { display: none; }
   section.block, .contact { padding-block: 64px; }
   .hero { padding-block: 16px 64px; }
-  .board-cols { display: none; }
-  .row { grid-template-columns: 22px minmax(0, 1fr) auto; row-gap: 2px; padding-inline: 14px; }
-  .row .who { grid-column: 2; grid-row: 2; font-size: .8rem; }
-  .row .due { grid-column: 3; grid-row: 1; }
-  .board-head, .board-foot { padding-inline: 14px; }
+  .flow { padding: 22px 18px 18px; }
+  .flow li { grid-template-columns: 44px minmax(0, 1fr); }
+  .flow .tag { grid-column: 2; justify-self: start; margin-top: -8px; }
   /* Laufkarte wird zur Liste */
   .run thead { display: none; }
   .run, .run tbody, .run tr, .run th, .run td { display: block; width: auto; }
@@ -308,34 +301,31 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
         </ul>
       </div>
 
-      <figure class="board" role="img" aria-label="Beispiel einer Störtafel: Anfragen aus Mail, Telefon und Notizzettel stehen geordnet untereinander, jede mit Zuständigkeit und Frist." style="margin:0">
-        <div class="board-head"><b>Eingang Service</b><span>Beispiel</span></div>
-        <div class="board-cols" aria-hidden="true"><span></span><span>Vorgang</span><span>Zuständig</span><span>Frist</span></div>
-        <div class="row" style="--i:0; --x:-70px; --y:-34px; --r:-8deg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span class="what">Störung Anlage 4<span class="from">per Mail</span></span>
-          <span class="who">Service-Team</span>
-          <span class="due">heute 16&nbsp;Uhr</span>
-        </div>
-        <div class="row" style="--i:1; --x:80px; --y:26px; --r:6deg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          <span class="what">Ersatzteil Spindel<span class="from">per Telefon</span></span>
-          <span class="who">Lager</span>
-          <span class="due">morgen</span>
-        </div>
-        <div class="row" style="--i:2; --x:-46px; --y:44px; --r:4deg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
-          <span class="what">Reklamation Lieferung<span class="from">per Zettel</span></span>
-          <span class="who">Qualität</span>
-          <span class="due">Freitag</span>
-        </div>
-        <div class="row" style="--i:3; --x:56px; --y:-40px; --r:-5deg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
-          <span class="what">Wartung planen<span class="from">per Zuruf</span></span>
-          <span class="who">Leitung</span>
-          <span class="due ok">erledigt</span>
-        </div>
-        <div class="board-foot">Jeder Vorgang hat einen Eingang, eine zuständige Person und eine Frist.</div>
+      <figure class="flow" aria-labelledby="flow-h">
+        <h2 id="flow-h" class="flow-h">So läuft eine Kundenanfrage dann bei Ihnen</h2>
+        <ol>
+          <li style="--i:0">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="tx"><b>Kunde meldet sich</b><small>per Mail, Telefon oder Formular</small></span>
+          </li>
+          <li style="--i:1">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="tx"><b>Alles landet an einer Stelle</b><small>keine Zettel, kein Suchen in Postfächern</small></span>
+          </li>
+          <li style="--i:2">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span class="tx"><b>Die richtige Person ist zuständig</b><small>sofort klar, wer sich kümmert</small></span>
+          </li>
+          <li style="--i:3">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="tx"><b>Mit Frist und Erinnerung</b><small>nichts bleibt liegen</small></span>
+            <span class="tag">z.&nbsp;B. bis 16&nbsp;Uhr</span>
+          </li>
+          <li style="--i:4" class="done">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span>
+            <span class="tx"><b>Erledigt</b><small>und alle sehen den aktuellen Stand</small></span>
+          </li>
+        </ol>
       </figure>
     </div>
   </div>
