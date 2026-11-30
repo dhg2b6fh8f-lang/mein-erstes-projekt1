@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jira Service Management einrichten für Maschinenbau und technischen Service – look-eight</title>
-<meta name="description" content="Jira Service Management von Atlassian für Maschinenbau und technischen Service einrichten lassen: alle Anfragen an einem Ort, mit Zuständigkeit und Frist. Festpreise ab 249 €, Ruhrgebiet und online.">
+<title>Jira, Confluence und Jira Service Management einrichten und aufräumen – look-eight</title>
+<meta name="description" content="Atlassian-Produkte einrichten und aufräumen lassen: Jira, Confluence, Jira Service Management, Lizenzen, Automationen und Cloud-Umzug. Für Maschinenbau und technischen Mittelstand. Festpreise ab 249 €.">
 <meta name="theme-color" content="#0c3534">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%230c3534'/%3E%3Ccircle cx='17' cy='11' r='5.5' fill='none' stroke='%235cc2ba' stroke-width='3'/%3E%3Ccircle cx='17' cy='23' r='5.5' fill='none' stroke='%23eef6f4' stroke-width='3'/%3E%3Ccircle cx='17' cy='17' r='2.2' fill='%23f2b705'/%3E%3C/svg%3E">
 <!-- Schriften liegen lokal im Ordner fonts/ (SIL Open Font License). Keine Verbindung zu Google. -->
@@ -127,11 +127,18 @@ section.block { padding-block: 96px; }
 .head { display: grid; gap: 14px; max-width: 660px; margin-bottom: 44px; }
 .head p { font-size: 1.1rem; }
 
-/* Zitate aus dem Alltag: Haarlinien statt Kästen */
-.quotes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; border-top: 1.5px solid var(--ink); }
-.quotes li { display: grid; gap: 10px; align-content: start; padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
-.quotes q { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.3rem, 2.3vw, 1.65rem); line-height: 1.12; text-wrap: balance; quotes: "„" "“"; }
-.quotes q::before { color: var(--petrol); }
+/* Lösungen: Problem links, Lösung rechts, je Produkt gruppiert */
+.fixgroup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; padding-block: 28px 8px; border-top: 1.5px solid var(--ink); }
+.fixgroup + .fixgroup { margin-top: 28px; }
+.fixgroup h3 { font-size: 1.15rem; }
+.fix { list-style: none; margin: 0; padding: 0; }
+.fix li { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1.2fr); gap: 16px; align-items: start; padding-block: 4px 22px; }
+.fix li + li { padding-top: 22px; border-top: 1px solid var(--line); }
+.fix .pr { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.fix .so { color: var(--steel); }
+.fix svg { width: 24px; height: 24px; color: var(--petrol); margin-top: 2px; }
+.fix-cta { margin-top: 40px; padding: 24px 28px; border-radius: var(--r-sm); background: var(--mint); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.fix-cta p { font-weight: 600; max-width: 52ch; }
 
 /* Laufkarte: der Ablauf als Begleitschein */
 .run { width: 100%; border-collapse: collapse; font-size: 1rem; }
@@ -238,7 +245,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
   .packages { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .quotes, .more, .legal, .two { grid-template-columns: 1fr; }
+  .more, .legal, .two { grid-template-columns: 1fr; }
   .entry { grid-template-columns: 1fr; }
   .nav a:not(.btn) { display: none; }
   section.block, .contact { padding-block: 64px; }
@@ -246,6 +253,9 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
   .flow { padding: 22px 18px 18px; }
   .flow li { grid-template-columns: 44px minmax(0, 1fr); }
   .flow .tag { grid-column: 2; justify-self: start; margin-top: -8px; }
+  .fixgroup { grid-template-columns: 1fr; gap: 12px; }
+  .fix li { grid-template-columns: 1fr; gap: 6px; }
+  .fix svg { transform: rotate(90deg); width: 18px; height: 18px; }
   /* Laufkarte wird zur Liste */
   .run thead { display: none; }
   .run, .run tbody, .run tr, .run th, .run td { display: block; width: auto; }
@@ -279,6 +289,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
         <span translate="no">look-eight</span>
       </a>
       <nav class="nav" aria-label="Seitennavigation">
+        <a href="#loesungen">Lösungen</a>
         <a href="#ablauf">Ablauf</a>
         <a href="#angebote">Preise</a>
         <a href="#fragen">Fragen</a>
@@ -288,11 +299,11 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
 
     <div class="hero" id="start">
       <div class="hero-copy">
-        <h1>Alle Service‑Anfragen an einem Ort.</h1>
-        <p class="lead"><b>Wir richten Jira Service Management von Atlassian für Ihren Kundenservice ein.</b> Für Maschinenbau und technischen Mittelstand, passend zu Ihrem Ablauf, zum Festpreis und meist in zwei bis vier Wochen startklar.</p>
+        <h1>Jira, Confluence und Co. so eingerichtet, dass Ihr Team sie gern nutzt.</h1>
+        <p class="lead"><b>Wir richten Atlassian-Produkte ein, räumen bestehende auf und begleiten Ihr Team.</b> Jira, Confluence und Jira Service Management für Maschinenbau und technischen Mittelstand, zum Festpreis.</p>
         <div class="actions">
           <a class="btn btn-go" href="#kontakt">Erstgespräch vereinbaren</a>
-          <a class="btn" href="#angebote">Preise ansehen</a>
+          <a class="btn" href="#loesungen">Was wir lösen</a>
         </div>
         <ul class="facts" aria-label="Das Wichtigste in Kürze">
           <li>Festpreise ab <b class="num">249&nbsp;€</b></li>
@@ -302,7 +313,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
       </div>
 
       <figure class="flow" aria-labelledby="flow-h">
-        <h2 id="flow-h" class="flow-h">So läuft eine Kundenanfrage dann bei Ihnen</h2>
+        <h2 id="flow-h" class="flow-h">Beispiel Jira Service Management: So läuft eine Kundenanfrage</h2>
         <ol>
           <li style="--i:0">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
@@ -332,15 +343,43 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
 </div>
 
 <main id="inhalt">
-  <section class="block" aria-labelledby="alltag-h">
+  <section class="block" id="loesungen" aria-labelledby="loesungen-h">
     <div class="wrap">
-      <div class="head"><h2 id="alltag-h">Klingt das nach Ihrem Betrieb?</h2></div>
-      <ul class="quotes">
-        <li><q>Wer kümmert sich um die Störung von gestern?</q><p class="muted">Anfragen kommen per Mail, Telefon und Zuruf. Manches bleibt liegen.</p></li>
-        <li><q>Wo steht der Auftrag gerade?</q><p class="muted">Der Stand steckt in Excel-Listen und in den Köpfen einzelner Leute.</p></li>
-        <li><q>Das tragen wir dreimal ein.</q><p class="muted">Dieselben Daten wandern von der Mail in die Liste und dann ins System.</p></li>
-        <li><q>Wir haben ein System, aber keiner nutzt es.</q><p class="muted">Zu kompliziert eingerichtet. Das Team weicht wieder auf Zettel und Mails aus.</p></li>
-      </ul>
+      <div class="head">
+        <h2 id="loesungen-h">Was wir in Jira, Confluence und Co. für Sie lösen</h2>
+        <p class="muted">Die häufigsten Probleme, die Unternehmen mit Atlassian-Produkten haben, und was wir dagegen tun.</p>
+      </div>
+      <div class="fixgroup">
+        <h3>Jira</h3>
+        <ul class="fix">
+          <li><p class="pr">Jira ist zu kompliziert, das Team schreibt lieber Mails.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Wir räumen auf: kurze Formulare, wenige klare Status, nur die Felder, die wirklich gebraucht werden.</p></li>
+          <li><p class="pr">Hunderte Felder und Abläufe, keiner blickt mehr durch.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Bestandsaufnahme, Doppeltes zusammenführen, Ungenutztes entfernen. Danach gibt es feste Regeln, damit es aufgeräumt bleibt.</p></li>
+          <li><p class="pr">„Warum kann ich das nicht sehen?“</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Klare Rollen und Berechtigungen, die jeder versteht. Wer etwas braucht, sieht es auch.</p></li>
+        </ul>
+      </div>
+      <div class="fixgroup">
+        <h3>Confluence</h3>
+        <ul class="fix">
+          <li><p class="pr">In Confluence findet man nichts.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Eine klare Struktur mit Bereichen je Team, Startseiten und Vorlagen, damit neue Seiten automatisch richtig landen.</p></li>
+          <li><p class="pr">Viele Seiten sind veraltet oder doppelt.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Alte Seiten archivieren, Doppeltes zusammenführen und für wichtige Seiten Verantwortliche und Prüftermine festlegen.</p></li>
+        </ul>
+      </div>
+      <div class="fixgroup">
+        <h3>Jira Service Management</h3>
+        <ul class="fix">
+          <li><p class="pr">Kundenanfragen per Mail kommen nicht an, Kunden bekommen keine Antwort.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">E-Mail-Kanal, Kundenportal und Benachrichtigungen sauber einrichten und mit echten Anfragen testen.</p></li>
+          <li><p class="pr">Fristen laufen ab, ohne dass es jemand merkt.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Fristen nach Ihren Geschäftszeiten, Erinnerungen vor Ablauf und eine Übersicht für die Leitung.</p></li>
+        </ul>
+      </div>
+      <div class="fixgroup">
+        <h3>Kosten und Cloud</h3>
+        <ul class="fix">
+          <li><p class="pr">Wir zahlen Lizenzen für Leute, die gar nicht mehr da sind.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Lizenz-Check: inaktive Nutzer finden, Gruppen sauber aufsetzen, den passenden Tarif wählen.</p></li>
+          <li><p class="pr">Unsere Automationen werden plötzlich teuer.</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Ab dem 3. 12. 2026 rechnet Atlassian zusätzliche Automationsschritte ab. Wir prüfen Ihre Regeln und entfernen doppelte Auslöser.</p></li>
+          <li><p class="pr">Wir laufen noch auf eigenen Servern (Data Center).</p><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><p class="so">Atlassian beendet Data Center am 28. 3. 2029. Wir planen den Umzug in die Cloud und begleiten ihn Schritt für Schritt.</p></li>
+        </ul>
+      </div>
+      <div class="fix-cta"><p>Ihr Problem ist nicht dabei? Im kostenlosen Erstgespräch schauen wir es uns an.</p><a class="btn btn-go" href="#kontakt">Erstgespräch vereinbaren</a></div>
     </div>
   </section>
 
@@ -348,7 +387,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
     <div class="wrap">
       <div class="head">
         <h2 id="ablauf-h">Der Ablauf, Schritt für Schritt</h2>
-        <p class="muted">Erst schauen wir, wie die Arbeit bei Ihnen wirklich läuft. Dann richten wir Jira Service Management so ein, dass es genau dazu passt. Ihr Team arbeitet in Jira, Ihre Kunden melden sich über ein einfaches Portal oder per Mail.</p>
+        <p class="muted">Erst schauen wir, wie die Arbeit bei Ihnen wirklich läuft. Dann richten wir Jira, Confluence oder Jira Service Management so ein, dass es genau dazu passt, oder räumen Ihre bestehende Umgebung auf.</p>
       </div>
       <table class="run">
         <caption>Was passiert, was es Ihr Team kostet und was es Sie kostet</caption>
@@ -356,7 +395,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
         <tbody>
           <tr><th scope="row"><span class="step"><i>1</i><b>Erstgespräch</b></span></th><td>Sie schildern, wo es hakt. Sie bekommen eine ehrliche Einschätzung, auch wenn sich ein Projekt nicht lohnt.</td><td data-l="Aufwand">30&nbsp;Min., online</td><td data-l="Preis">kostenlos</td></tr>
           <tr><th scope="row"><span class="step"><i>2</i><b>Prozess-Check</b></span></th><td>Ein Ablauf Ihrer Wahl wird gemeinsam aufgenommen. Sie erhalten einen Plan mit festem Preis.</td><td data-l="Aufwand">halber Tag mit den Beteiligten</td><td data-l="Preis">249&nbsp;€<small>wird angerechnet</small></td></tr>
-          <tr><th scope="row"><span class="step"><i>3</i><b>Einrichtung</b></span></th><td>Abläufe, Übersichten und Automationen werden eingerichtet und mit Ihren echten Fällen getestet.</td><td data-l="Aufwand">kurze Abstimmungen</td><td data-l="Preis">Festpreis ab 590&nbsp;€</td></tr>
+          <tr><th scope="row"><span class="step"><i>3</i><b>Einrichtung</b></span></th><td>Abläufe, Bereiche, Übersichten und Automationen werden eingerichtet oder aufgeräumt und mit Ihren echten Fällen getestet.</td><td data-l="Aufwand">kurze Abstimmungen</td><td data-l="Preis">Festpreis ab 590&nbsp;€</td></tr>
           <tr><th scope="row"><span class="step"><i>4</i><b>Schulung und Start</b></span></th><td>Kurze Schulung je Rolle, ein Spickzettel und schnelle Hilfe in den ersten Wochen.</td><td data-l="Aufwand">eine Schulung je Rolle</td><td data-l="Preis">im Paket enthalten</td></tr>
           <tr class="opt"><th scope="row"><span class="step"><i>5</i><b>Betreuung</b></span></th><td>Auf Wunsch: Anpassungen und Fragen im laufenden Betrieb.</td><td data-l="Aufwand">nach Bedarf</td><td data-l="Preis">149&nbsp;€ / Monat<small>monatlich kündbar</small></td></tr>
         </tbody>
@@ -446,8 +485,9 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
       <div class="faq">
         <details><summary>Was kostet das?</summary><p>Das Erstgespräch ist kostenlos. Der Prozess-Check kostet 249&nbsp;€ netto und wird bei Auftrag voll angerechnet. Pakete gibt es ab 590&nbsp;€, ein Service-Portal für 1.490&nbsp;€.</p></details>
         <details><summary>Wie lange dauert es?</summary><p>Ein Check dauert einen halben Tag. Eine kleine Umsetzung ist meist in zwei bis vier Wochen startklar.</p></details>
-        <details><summary>Warum Atlassian und Jira?</summary><p>Jira Service Management ist ein verbreitetes Werkzeug für Service-Anfragen, gut erweiterbar und für kleine Teams bezahlbar. Darauf sind wir spezialisiert. Wenn bei Ihnen eine einfachere Lösung reicht, sagen wir Ihnen das ehrlich im Erstgespräch.</p></details>
-        <details><summary>Wir nutzen schon Jira. Können Sie helfen?</summary><p>Ja. Wir räumen bestehende Projekte auf, richten das Service-Portal ein oder ergänzen Automationen. Den Umfang klärt der Prozess-Check.</p></details>
+        <details><summary>Welche Atlassian-Produkte betreuen Sie?</summary><p>Jira, Confluence und Jira Service Management, dazu Automationen, Berechtigungen, Lizenzen und den Umzug von Data Center in die Cloud. Wenn bei Ihnen eine einfachere Lösung reicht, sagen wir Ihnen das ehrlich im Erstgespräch.</p></details>
+        <details><summary>Wir nutzen Jira oder Confluence schon. Können Sie helfen?</summary><p>Ja, das ist sogar der häufigste Fall. Wir räumen bestehende Projekte und Bereiche auf, richten fehlende Teile ein oder ergänzen Automationen. Den Umfang klärt der Prozess-Check.</p></details>
+        <details><summary>Was passiert mit Data Center nach 2029?</summary><p>Atlassian beendet Data Center am 28. März 2029. Danach gibt es keinen Support mehr, und die Lizenzen laufen aus. Wir helfen bei Planung und Umzug in die Cloud.</p></details>
         <details><summary>Wie viel Zeit braucht unser Team?</summary><p>Für den Check etwa einen halben Tag mit den Beteiligten. Danach kurze Abstimmungen und eine Schulung je Rolle.</p></details>
         <details><summary>Wie ist es mit Datenschutz?</summary><p>Am Anfang wird geklärt, welche Daten wo gespeichert werden. Wo nötig, gibt es einen Vertrag zur Auftragsverarbeitung.</p></details>
         <details><summary>Gibt es Fördermittel?</summary><p>Für kleine und mittlere Unternehmen gibt es Förderprogramme für Digitalisierungsberatung. Ihre IHK weiß, welche aktuell passen. Bei der Vorbereitung helfen wir gern.</p></details>
@@ -541,7 +581,7 @@ footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; c
       </details>
     </div>
   </div>
-  <p>Das Angebot richtet sich ausschließlich an Unternehmen. Atlassian, Jira und Jira Service Management sind Marken der Atlassian Corporation. look-eight ist ein unabhängiger Dienstleister und kein offizieller Atlassian-Partner. © 2026 <span translate="no">look-eight</span></p>
+  <p>Das Angebot richtet sich ausschließlich an Unternehmen. Atlassian, Jira, Confluence und Jira Service Management sind Marken der Atlassian Corporation. look-eight ist ein unabhängiger Dienstleister und kein offizieller Atlassian-Partner. © 2026 <span translate="no">look-eight</span></p>
 </footer>
 
 <style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
