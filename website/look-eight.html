@@ -1,13 +1,24 @@
-<title>look-eight</title>
-<meta name="description" content="look-eight bringt Ordnung in Aufträge, Service-Anfragen und Reklamationen im Mittelstand. Feste Preise ab 249 €, herstellerneutral, aus dem Ruhrgebiet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Vorschau: Schriften von Google. Vor dem Livegang lokal einbinden (siehe website-wissen/03-recht.md). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800;125,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>look-eight – Ordnung für Service und Aufträge im technischen Mittelstand</title>
+<meta name="description" content="look-eight bringt Aufträge, Service-Anfragen und Reklamationen an einen Ort – mit Zuständigkeit und Frist. Für Maschinenbau und technischen Service. Feste Preise ab 249 €, herstellerneutral.">
+<meta name="theme-color" content="#0c3534">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%230c3534'/%3E%3Ccircle cx='17' cy='11' r='5.5' fill='none' stroke='%235cc2ba' stroke-width='3'/%3E%3Ccircle cx='17' cy='23' r='5.5' fill='none' stroke='%23eef6f4' stroke-width='3'/%3E%3Ccircle cx='17' cy='17' r='2.2' fill='%23f2b705'/%3E%3C/svg%3E">
+<!-- Schriften liegen lokal im Ordner fonts/ (SIL Open Font License). Keine Verbindung zu Google. -->
+<link rel="preload" href="fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Konzept: Werkhalle statt Agentur. Dunkle Petrol-Bänder (Hero, Kontakt) rahmen helle Arbeitsflächen.
-   Das eine laute Element: im Hero ordnen sich verstreute Anfragen (Mail, Anruf, Zettel) zu einer klaren Liste.
-   Sicherheitsgelb nur für Handlungen und Fristen. Inhalte linksbündig. */
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-wdth.woff2) format("woff2-variations"), url(fonts/archivo-latin-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Welt: Werkhalle und Laufkarte. Dunkle Petrol-Bänder rahmen helle Arbeitsflächen.
+   Ordnung zeigt sich als Raster aus Haarlinien wie auf einem Begleitschein, nicht als Kartenstapel.
+   Sicherheitsgelb nur für Handlungen und Fristen, Warnstreifen nur am empfohlenen Paket. */
 :root {
   --paper: #f3f6f5;
   --surface: #ffffff;
@@ -21,6 +32,7 @@
   --band-2: #11423f;
   --band-fg: #eef6f4;
   --band-muted: #a9c6c1;
+  --band-line: rgba(238, 246, 244, .18);
   --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --s-0: 1.0625rem;
@@ -29,6 +41,8 @@
   --s-3: clamp(2.4rem, 6.4vw, 4.6rem);
   --r-sm: 6px;
   --r-lg: 14px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -37,178 +51,242 @@
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --paper: #0f171a; --surface: #172227; --ink: #e9f0ef; --steel: #9fb0b3; --line: #273539;
-  --petrol: #5cc2ba; --mint: #193532; --band: #0a2a29; --band-2: #0f3634;
-  color-scheme: dark;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--s-0); line-height: 1.6; }
+html { scroll-padding-top: 24px; scrollbar-color: var(--petrol) var(--paper); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--s-0); line-height: 1.6; caret-color: var(--petrol); }
+::selection { background: var(--signal); color: #1b1600; }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
 h1, h2, h3 { font-family: var(--font-display); font-stretch: 125%; margin: 0; text-wrap: balance; line-height: 1.04; }
-h2 { font-size: var(--s-2); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-2); font-weight: 800; letter-spacing: -0.01em; font-stretch: 115%; }
 h3 { font-size: var(--s-1); font-weight: 700; line-height: 1.15; }
-p { margin: 0; }
-a { color: var(--petrol); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--petrol); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 .muted { color: var(--steel); }
+.num { font-variant-numeric: tabular-nums; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--signal); color: #1b1600; padding: 10px 16px; border-radius: var(--r-sm); font-weight: 600; }
+.skip:focus { top: 12px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem; border: 2px solid currentColor; color: inherit; background: transparent; cursor: pointer; font-family: inherit; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: var(--r-sm); font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid currentColor; color: inherit; background: transparent; cursor: pointer; }
 .btn-go { background: var(--signal); border-color: var(--signal); color: #1b1600; }
-@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .15s ease; } .btn:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .2s var(--ease), background-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px); }
+}
+.btn:not(.btn-go):hover { background: rgba(238, 246, 244, .08); }
 
-/* Hero band */
+/* Band oben */
 .band { background: var(--band); color: var(--band-fg); }
 .band a:not(.btn) { color: var(--band-fg); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; flex-wrap: wrap; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand svg { width: 32px; height: 32px; }
 .brand span { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.3rem; }
-.nav { display: flex; gap: 22px; align-items: center; font-size: .95rem; flex-wrap: wrap; }
-.nav a { text-decoration: none; opacity: .85; }
-.nav a:hover { opacity: 1; }
-.nav .btn { padding: 8px 16px; opacity: 1; }
+.nav { display: flex; gap: 24px; align-items: center; font-size: .95rem; }
+.nav a:not(.btn) { text-decoration: none; color: var(--band-muted) !important; padding-block: 10px; }
+.nav a:not(.btn):hover { color: var(--band-fg) !important; text-decoration: underline; }
+.nav .btn { min-height: 40px; padding: 7px 16px; }
 
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding-block: 36px 88px; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; padding-block: 40px 96px; }
 .hero > * { min-width: 0; }
-.hero h1 { font-size: var(--s-3); font-weight: 900; letter-spacing: -0.02em; }
-.hero-copy { display: grid; gap: 26px; }
-.hero-copy .lead { font-size: 1.2rem; color: var(--band-muted); max-width: 46ch; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-stretch: 108%; font-weight: 900; letter-spacing: -0.025em; line-height: 1; }
+.hero-copy { display: grid; gap: 28px; }
+.hero-copy .lead { font-size: 1.2rem; color: var(--band-muted); max-width: 44ch; }
+.hero-copy .lead b { color: var(--band-fg); font-weight: 600; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.facts li { border: 1px solid rgba(238, 246, 244, .25); border-radius: 999px; padding: 6px 14px; font-size: .9rem; color: var(--band-fg); }
+.facts { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--band-line); display: flex; flex-wrap: wrap; gap: 6px 0; font-size: .95rem; color: var(--band-muted); }
+.facts li { padding-right: 16px; margin-right: 16px; border-right: 1px solid var(--band-line); }
+.facts li:last-child { border-right: 0; margin-right: 0; }
+.facts b { color: var(--band-fg); font-weight: 600; }
 
-/* Das laute Element: Anfragen ordnen sich */
-.inbox { background: var(--band-2); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 10px; }
-.inbox-title { display: flex; justify-content: space-between; align-items: baseline; font-size: .9rem; color: var(--band-muted); padding-bottom: 6px; }
-.inbox-title b { color: var(--band-fg); font-weight: 600; font-size: 1rem; }
-.req { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; background: var(--band-fg); color: #132024; border-radius: var(--r-sm); padding: 11px 14px; }
-.req svg { width: 22px; height: 22px; color: #0f6a66; }
-.req .what { font-weight: 600; font-size: .95rem; line-height: 1.3; min-width: 0; }
-.req .who { display: block; font-weight: 400; font-size: .82rem; color: #56666b; }
-.req .due { font-size: .8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #fff3c4; color: #5a4400; white-space: nowrap; }
-.req .due.ok { background: #d7ebe8; color: #0b4a46; }
+/* Signatur: die Störtafel. Verstreute Anfragen ordnen sich zu einer Tafel mit Zuständigkeit und Frist. */
+.board { background: var(--band-fg); color: #132024; border-radius: var(--r-sm); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55); overflow: hidden; font-size: .92rem; }
+.board-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; padding: 14px 18px 12px; background: #e2ecea; border-bottom: 2px solid #132024; }
+.board-head b { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.05rem; letter-spacing: .01em; }
+.board-head span { font-size: .8rem; color: #56666b; }
+.board-cols, .row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 7.5em 6.5em; gap: 12px; align-items: center; padding: 0 18px; }
+.board-cols { font-size: .75rem; font-weight: 600; color: #56666b; padding-block: 8px; border-bottom: 1px solid #c9d5d3; }
+.row { padding-block: 12px; border-bottom: 1px solid #d6dedd; background: var(--band-fg); }
+.row:last-child { border-bottom: 0; }
+.row svg { width: 20px; height: 20px; color: #0f6a66; }
+.row .what { font-weight: 600; line-height: 1.3; }
+.row .from { display: block; font-weight: 400; font-size: .8rem; color: #56666b; }
+.row .who { color: #2b3a3e; font-size: .86rem; }
+.row .due { justify-self: start; font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: var(--signal); color: #1b1600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row .due.ok { background: transparent; color: #0b4a46; padding-inline: 0; }
+.row .due.ok::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0f6a66; margin-right: 6px; vertical-align: 1px; }
+.board-foot { padding: 10px 18px 12px; font-size: .78rem; color: #56666b; border-top: 1px solid #c9d5d3; background: #e2ecea; }
 @media (prefers-reduced-motion: no-preference) {
-  .req { animation: settle 1.1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 140ms + 200ms); }
-  .req .due { animation: tag .4s ease both; animation-delay: calc(var(--i) * 140ms + 1.2s); }
-  @keyframes settle { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { transform: none; } }
-  @keyframes tag { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+  .row { animation: settle 1.2s var(--ease) both; animation-delay: calc(var(--i) * 150ms + 250ms); position: relative; z-index: 1; }
+  .row .due, .row .who { animation: stamp .45s var(--ease) both; animation-delay: calc(var(--i) * 150ms + 1.3s); }
+  @keyframes settle { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); } to { transform: none; box-shadow: none; } }
+  @keyframes stamp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 
 /* Helle Abschnitte */
-section.block { padding-block: 88px; }
-.head { display: grid; gap: 12px; max-width: 640px; margin-bottom: 40px; }
+section.block { padding-block: 96px; }
+.alt { background: var(--surface); }
+.head { display: grid; gap: 14px; max-width: 660px; margin-bottom: 44px; }
 .head p { font-size: 1.1rem; }
 
-.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 56px; }
-.quote { display: grid; gap: 10px; min-width: 0; padding-left: 22px; border-left: 4px solid var(--signal); }
-.quote h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 800; }
+/* Zitate aus dem Alltag: Haarlinien statt Kästen */
+.quotes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; border-top: 1.5px solid var(--ink); }
+.quotes li { display: grid; gap: 10px; align-content: start; padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
+.quotes q { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.3rem, 2.3vw, 1.65rem); line-height: 1.12; text-wrap: balance; quotes: "„" "“"; }
+.quotes q::before { color: var(--petrol); }
 
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.service { display: grid; gap: 12px; align-content: start; min-width: 0; }
-.icon { width: 56px; height: 56px; border-radius: 16px; background: var(--mint); display: grid; place-items: center; color: var(--petrol); }
-.icon svg { width: 28px; height: 28px; }
+/* Laufkarte: der Ablauf als Begleitschein */
+.run { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.run caption { text-align: left; font-size: .9rem; color: var(--steel); padding-bottom: 10px; }
+.run th, .run td { text-align: left; vertical-align: top; padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line); }
+.run thead th { font-size: .8rem; font-weight: 600; color: var(--steel); padding-block: 10px; border-bottom: 1.5px solid var(--ink); }
+.run tbody th { width: 30%; }
+.run .step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 4px; align-items: baseline; }
+.run .step i { font-style: normal; font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 1.6rem; color: var(--petrol); line-height: 1; font-variant-numeric: tabular-nums; }
+.run .step b { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.2rem; line-height: 1.2; }
+.run td:nth-child(3), .run td:nth-child(4) { white-space: nowrap; }
+.run td:nth-child(4) { font-weight: 600; font-variant-numeric: tabular-nums; padding-right: 0; }
+.run td small { display: block; font-weight: 400; color: var(--steel); font-size: .85rem; }
+.run tr.opt th, .run tr.opt td { color: var(--steel); }
+.run tr.opt .step i { color: var(--steel); }
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; gap: 10px; align-content: start; padding-right: 28px; position: relative; min-width: 0; }
-.steps li::before { content: counter(s); font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--petrol); }
-.steps li::after { content: ""; position: absolute; top: 20px; left: 48px; right: 16px; border-top: 2px dashed var(--line); }
-.steps li:last-child::after { display: none; }
-
-.alt { background: var(--surface); }
-.entry { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--mint); border-radius: var(--r-lg); padding: 26px 30px; margin-bottom: 20px; }
-.entry > * { min-width: 0; }
-.entry p { color: var(--ink); max-width: 60ch; margin-top: 6px; }
+/* Preise */
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; border: 1.5px solid var(--petrol); background: var(--mint); border-radius: var(--r-sm); padding: 24px 28px; margin-bottom: 20px; }
+.entry p { max-width: 62ch; margin-top: 6px; }
 .entry .credit { font-weight: 600; color: var(--petrol); }
-.entry .num { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; line-height: 1; white-space: nowrap; }
-.packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-.pkg { border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 26px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; min-width: 0; background: var(--paper); }
-.pkg.rec { background: var(--band); color: var(--band-fg); border-color: var(--band); position: relative; overflow: hidden; }
-.pkg.rec::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: repeating-linear-gradient(-45deg, var(--signal) 0 12px, #1b1600 12px 24px); }
-.pkg .badge { justify-self: start; font-size: .82rem; font-weight: 600; border-radius: 999px; padding: 3px 12px; background: var(--signal); color: #1b1600; }
+.big { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.pkg { border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 26px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; background: var(--paper); }
+.pkg.rec { background: var(--band); color: var(--band-fg); border-color: var(--band); position: relative; overflow: hidden; padding-top: 34px; }
+.pkg.rec::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--signal) 0 12px, #1b1600 12px 24px); }
+.pkg .badge { justify-self: start; font-size: .82rem; font-weight: 600; border-radius: 4px; padding: 3px 10px; background: var(--signal); color: #1b1600; }
 .pkg .for { color: var(--steel); }
+.pkg.rec .for { color: var(--band-muted); }
 .pkg ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; align-content: start; }
+.pkg li::marker { color: var(--petrol); }
+.pkg.rec li::marker { color: var(--signal); }
 .pkg-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
-.pkg.rec .pkg-foot { border-top-color: rgba(238, 246, 244, .2); }
+.pkg.rec .pkg-foot { border-top-color: var(--band-line); }
 .price { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.time { font-size: .88rem; opacity: .8; }
-.more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
-.more > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border: 1.5px solid var(--line); border-radius: var(--r-lg); flex-wrap: wrap; min-width: 0; }
-.more strong { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.3rem; white-space: nowrap; }
+.time { font-size: .88rem; color: var(--steel); }
+.pkg.rec .time { color: var(--band-muted); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 28px; border-top: 1.5px solid var(--ink); }
+.more > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.more h3 { font-size: 1.1rem; }
+.more strong { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 1.3rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .note { margin-top: 18px; color: var(--steel); font-size: .92rem; }
 
-.ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: stretch; }
-.ba > div { min-width: 0; border-radius: var(--r-lg); padding: 26px; display: grid; gap: 12px; align-content: start; }
-.ba .before { background: var(--surface); border: 1.5px dashed var(--line); }
-.ba .after { background: var(--mint); }
-.ba .arrow { place-items: center; color: var(--petrol); padding: 0; }
-.ba .arrow svg { width: 40px; height: 40px; }
-.ba ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+/* Vorher / Nachher als Gegenüberstellung je Zeile */
+.ba { border-top: 1.5px solid var(--ink); }
+.ba-row { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.ba-head { padding-block: 10px; font-size: .8rem; font-weight: 600; color: var(--steel); }
+.ba-row .was { color: var(--steel); text-decoration: line-through; text-decoration-color: rgba(86, 102, 107, .45); text-decoration-thickness: 1.5px; }
+.ba-row .ist { font-weight: 600; }
+.ba-row svg { width: 28px; height: 28px; color: var(--petrol); justify-self: center; }
+.ba-head span:nth-child(2) { visibility: hidden; }
 
-.faq { max-width: 820px; border-top: 1.5px solid var(--line); }
-.faq details { border-bottom: 1.5px solid var(--line); }
+/* Fragen */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+.faq-grid .head { position: sticky; top: 32px; margin: 0; }
+.faq { border-top: 1.5px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; padding-block: 20px; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1; color: var(--petrol); }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { padding-bottom: 20px; color: var(--steel); max-width: 68ch; }
+.faq summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-top: 6px; background: linear-gradient(var(--petrol), var(--petrol)) center / 100% 2px no-repeat, linear-gradient(var(--petrol), var(--petrol)) center / 2px 100% no-repeat; }
+.faq details[open] summary::after { background: linear-gradient(var(--petrol), var(--petrol)) center / 100% 2px no-repeat; }
+.faq summary:hover { color: var(--petrol); }
+.faq details p { padding-bottom: 22px; color: var(--steel); max-width: 66ch; }
 
-.contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-block: 88px; }
-.contact > * { min-width: 0; }
-.contact h2 { font-size: var(--s-3); font-weight: 900; }
-.contact .lead { color: var(--band-muted); font-size: 1.1rem; margin-top: 18px; max-width: 46ch; }
-.card { background: var(--band-2); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 16px; }
-.line { display: grid; gap: 4px; }
-.line small { color: var(--band-muted); font-size: .85rem; }
-.line div { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 1.15rem; font-weight: 600; }
-.line span { overflow-wrap: anywhere; user-select: all; }
-.copy { background: transparent; color: var(--band-fg); border: 1px solid rgba(238, 246, 244, .4); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .85rem; font-weight: 500; cursor: pointer; }
+/* Kontakt */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: start; padding-block: 96px; }
+.contact h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); font-stretch: 108%; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.contact .lead { color: var(--band-muted); font-size: 1.15rem; margin-top: 20px; max-width: 42ch; }
+.mailline { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--band-line); display: grid; gap: 6px; }
+.mailline small { color: var(--band-muted); font-size: .85rem; }
+.mailline div { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.15rem; font-weight: 600; }
+.mailline a { overflow-wrap: anywhere; }
+.copy { min-height: 36px; background: transparent; color: var(--band-fg); border: 1px solid rgba(238, 246, 244, .4); border-radius: 4px; padding: 5px 12px; font: inherit; font-size: .85rem; font-weight: 500; cursor: pointer; }
+.copy:hover { border-color: var(--band-fg); }
 .status { min-height: 1.3em; font-size: .9rem; color: var(--band-muted); }
 
-footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; color: var(--steel); }
+.form { background: var(--band-2); border-radius: var(--r-sm); padding: 28px; display: grid; gap: 18px; }
+.form h3 { font-size: 1.15rem; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: .92rem; font-weight: 600; }
+.field label span { font-weight: 400; color: var(--band-muted); }
+.field input, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: #132024; background: var(--band-fg); border: 2px solid transparent; border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+.field textarea { min-height: 128px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #6a7a7e; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--signal); outline-offset: 1px; }
+.field [aria-invalid="true"] { border-color: #ffb4a8; }
+.err { font-size: .88rem; color: #ffcfc7; min-height: 0; }
+.err:empty { display: none; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.form .hint { font-size: .85rem; color: var(--band-muted); }
+.form .btn-go { justify-self: start; }
+
+footer { padding-block: 44px 60px; display: grid; gap: 24px; font-size: .9rem; color: var(--steel); }
 .legal { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.legal > div { display: grid; gap: 6px; min-width: 0; }
+.legal > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .legal h3 { font-size: 1rem; color: var(--ink); font-family: var(--font-body); font-stretch: 100%; font-weight: 600; }
-.ph { background: var(--mint); color: var(--ink); padding: 0 5px; border-radius: 4px; }
+.ph { background: var(--mint); color: var(--ink); padding: 0 5px; border-radius: 4px; outline: 1px dashed var(--petrol); }
 .privacy summary { cursor: pointer; color: var(--petrol); font-weight: 600; padding-block: 6px; }
 .privacy-body { display: grid; gap: 10px; padding-top: 10px; max-width: 70ch; }
 .privacy-body h4 { margin: 10px 0 0; font-size: .95rem; color: var(--ink); }
-.privacy-body .stand { font-size: .85rem; }
 
-@media (max-width: 920px) {
-  .hero, .contact { grid-template-columns: 1fr; gap: 40px; }
-  .services, .packages { grid-template-columns: 1fr; }
-  .quotes { grid-template-columns: 1fr; gap: 28px; }
-  .ba { grid-template-columns: 1fr; }
-  .ba .arrow svg { transform: rotate(90deg); }
+@media (max-width: 960px) {
+  .hero, .contact, .faq-grid { grid-template-columns: 1fr; gap: 44px; }
+  .faq-grid .head { position: static; }
+  .packages { grid-template-columns: 1fr; }
 }
-@media (max-width: 640px) {
-  .steps, .more, .legal { grid-template-columns: 1fr; }
-  .steps { row-gap: 28px; }
-  .steps li::after { display: none; }
+@media (max-width: 720px) {
+  .quotes, .more, .legal, .two { grid-template-columns: 1fr; }
   .entry { grid-template-columns: 1fr; }
   .nav a:not(.btn) { display: none; }
   section.block, .contact { padding-block: 64px; }
-  .hero { padding-block: 20px 64px; }
-  .req { grid-template-columns: 28px 1fr; }
-  .req .due { grid-column: 2; justify-self: start; }
+  .hero { padding-block: 16px 64px; }
+  .board-cols { display: none; }
+  .row { grid-template-columns: 22px minmax(0, 1fr) auto; row-gap: 2px; padding-inline: 14px; }
+  .row .who { grid-column: 2; grid-row: 2; font-size: .8rem; }
+  .row .due { grid-column: 3; grid-row: 1; }
+  .board-head, .board-foot { padding-inline: 14px; }
+  /* Laufkarte wird zur Liste */
+  .run thead { display: none; }
+  .run, .run tbody, .run tr, .run th, .run td { display: block; width: auto; }
+  .run tr { padding-block: 18px; border-bottom: 1px solid var(--line); }
+  .run tbody tr:first-child { border-top: 1.5px solid var(--ink); }
+  .run th, .run td { border: 0; padding: 0; }
+  .run td { padding-left: 2.4rem; margin-top: 6px; white-space: normal !important; }
+  .run td[data-l]::before { content: attr(data-l) ": "; color: var(--steel); font-weight: 400; }
+  .run td small { display: inline; margin-left: 6px; }
+  .run caption { display: block; width: auto; }
+  .facts { display: grid; gap: 4px; }
+  .facts li { border-right: 0; margin-right: 0; padding-right: 0; }
+  .ba-row { grid-template-columns: 1fr; gap: 4px; }
+  .ba-row svg { justify-self: start; transform: rotate(90deg); width: 20px; height: 20px; }
+  .ba-head { display: none; }
 }
 </style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <div class="band">
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="#start" aria-label="look-eight Startseite">
+      <a class="brand" href="#start" aria-label="look-eight, zum Seitenanfang">
         <svg viewBox="0 0 34 34" aria-hidden="true">
           <circle cx="17" cy="10" r="7" fill="none" stroke="#5cc2ba" stroke-width="3.4"/>
           <circle cx="17" cy="24" r="7" fill="none" stroke="#eef6f4" stroke-width="3.4"/>
           <circle cx="17" cy="17" r="2.6" fill="#f2b705"/>
         </svg>
-        <span>look-eight</span>
+        <span translate="no">look-eight</span>
       </a>
       <nav class="nav" aria-label="Seitennavigation">
-        <a href="#leistungen">Leistungen</a>
+        <a href="#ablauf">Ablauf</a>
         <a href="#angebote">Preise</a>
         <a href="#fragen">Fragen</a>
         <a class="btn" href="#kontakt">Kontakt</a>
@@ -218,119 +296,108 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
     <div class="hero" id="start">
       <div class="hero-copy">
         <h1>Damit im Betrieb nichts mehr liegen bleibt.</h1>
-        <p class="lead">Aufträge, Service-Anfragen und Reklamationen kommen per Mail, Telefon und Zettel. look-eight bringt sie an einen Ort – mit klarer Zuständigkeit und Frist.</p>
+        <p class="lead"><b>Für Service-Teams im Maschinenbau und technischen Mittelstand.</b> Aufträge, Störungen und Reklamationen kommen per Mail, Telefon und Zettel. look-eight bringt sie an einen Ort, jede mit Zuständigkeit und Frist.</p>
         <div class="actions">
-          <a class="btn btn-go" href="#kontakt">Kostenloses Erstgespräch</a>
+          <a class="btn btn-go" href="#kontakt">Erstgespräch vereinbaren</a>
           <a class="btn" href="#angebote">Preise ansehen</a>
         </div>
         <ul class="facts" aria-label="Das Wichtigste in Kürze">
-          <li>Feste Preise ab 249 €</li>
+          <li>Festpreise ab <b class="num">249&nbsp;€</b></li>
           <li>Vor Ort im Ruhrgebiet oder online</li>
-          <li>An keinen Hersteller gebunden</li>
+          <li>Herstellerneutral</li>
         </ul>
       </div>
 
-      <div class="inbox" role="img" aria-label="Beispiel: Anfragen aus Mail, Telefon und Notizzetteln landen geordnet in einer Liste, jede mit Zuständigkeit und Frist.">
-        <div class="inbox-title"><b>Eingang Service</b><span>Beispiel</span></div>
-        <div class="req" style="--i:0; --x:-60px; --y:-30px; --r:-9deg">
+      <figure class="board" role="img" aria-label="Beispiel einer Störtafel: Anfragen aus Mail, Telefon und Notizzettel stehen geordnet untereinander, jede mit Zuständigkeit und Frist." style="margin:0">
+        <div class="board-head"><b>Eingang Service</b><span>Beispiel</span></div>
+        <div class="board-cols" aria-hidden="true"><span></span><span>Vorgang</span><span>Zuständig</span><span>Frist</span></div>
+        <div class="row" style="--i:0; --x:-70px; --y:-34px; --r:-8deg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span class="what">Störung Anlage 4<span class="who">per Mail, Service-Team</span></span>
-          <span class="due">heute 16 Uhr</span>
+          <span class="what">Störung Anlage 4<span class="from">per Mail</span></span>
+          <span class="who">Service-Team</span>
+          <span class="due">heute 16&nbsp;Uhr</span>
         </div>
-        <div class="req" style="--i:1; --x:70px; --y:24px; --r:7deg">
+        <div class="row" style="--i:1; --x:80px; --y:26px; --r:6deg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          <span class="what">Ersatzteil Spindel<span class="who">per Telefon, Lager</span></span>
+          <span class="what">Ersatzteil Spindel<span class="from">per Telefon</span></span>
+          <span class="who">Lager</span>
           <span class="due">morgen</span>
         </div>
-        <div class="req" style="--i:2; --x:-40px; --y:40px; --r:5deg">
+        <div class="row" style="--i:2; --x:-46px; --y:44px; --r:4deg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
-          <span class="what">Reklamation Lieferung 0417<span class="who">per Zettel, Qualität</span></span>
+          <span class="what">Reklamation Lieferung<span class="from">per Zettel</span></span>
+          <span class="who">Qualität</span>
           <span class="due">Freitag</span>
         </div>
-        <div class="req" style="--i:3; --x:50px; --y:-36px; --r:-6deg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          <span class="what">Wartung Q1 planen<span class="who">Leitung informiert</span></span>
+        <div class="row" style="--i:3; --x:56px; --y:-40px; --r:-5deg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+          <span class="what">Wartung planen<span class="from">per Zuruf</span></span>
+          <span class="who">Leitung</span>
           <span class="due ok">erledigt</span>
         </div>
-      </div>
+        <div class="board-foot">Jeder Vorgang hat einen Eingang, eine zuständige Person und eine Frist.</div>
+      </figure>
     </div>
   </div>
 </div>
 
-<main>
-  <section class="block" aria-labelledby="situationen-h">
+<main id="inhalt">
+  <section class="block" aria-labelledby="alltag-h">
     <div class="wrap">
-      <div class="head"><h2 id="situationen-h">Kennen Sie das?</h2></div>
-      <div class="quotes">
-        <div class="quote"><h3>„Wer kümmert sich um die Störung von gestern?“</h3><p class="muted">Anfragen kommen per Mail, Telefon und Zuruf. Manches bleibt liegen.</p></div>
-        <div class="quote"><h3>„Wo steht der Auftrag gerade?“</h3><p class="muted">Der Stand steckt in Excel-Listen und in den Köpfen einzelner Leute.</p></div>
-        <div class="quote"><h3>„Das tragen wir dreimal ein.“</h3><p class="muted">Dieselben Daten wandern von Mail zu Liste zu System. Das kostet Zeit.</p></div>
-        <div class="quote"><h3>„Wir haben ein System, aber keiner nutzt es.“</h3><p class="muted">Zu kompliziert eingerichtet. Das Team weicht auf Zettel und Mails aus.</p></div>
-      </div>
+      <div class="head"><h2 id="alltag-h">Klingt das nach Ihrem Betrieb?</h2></div>
+      <ul class="quotes">
+        <li><q>Wer kümmert sich um die Störung von gestern?</q><p class="muted">Anfragen kommen per Mail, Telefon und Zuruf. Manches bleibt liegen.</p></li>
+        <li><q>Wo steht der Auftrag gerade?</q><p class="muted">Der Stand steckt in Excel-Listen und in den Köpfen einzelner Leute.</p></li>
+        <li><q>Das tragen wir dreimal ein.</q><p class="muted">Dieselben Daten wandern von der Mail in die Liste und dann ins System.</p></li>
+        <li><q>Wir haben ein System, aber keiner nutzt es.</q><p class="muted">Zu kompliziert eingerichtet. Das Team weicht wieder auf Zettel und Mails aus.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="block alt" id="leistungen" aria-labelledby="leistungen-h">
+  <section class="block alt" id="ablauf" aria-labelledby="ablauf-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="leistungen-h">Verstehen, einrichten, begleiten</h2>
-        <p class="muted">Erst schauen wir, wie Arbeit bei Ihnen wirklich läuft. Dann kommt die passende Lösung – nicht umgekehrt.</p>
+        <h2 id="ablauf-h">Der Ablauf, Schritt für Schritt</h2>
+        <p class="muted">Erst schauen wir, wie die Arbeit bei Ihnen wirklich läuft. Dann kommt die passende Lösung: oft Jira oder ein Service-Portal, manchmal reicht etwas Einfacheres.</p>
       </div>
-      <div class="services">
-        <div class="service">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
-          <h3>Abläufe aufnehmen</h3>
-          <p class="muted">Gemeinsam mit Ihrem Team sehen wir, wer was womit macht – und wo es hakt.</p>
-        </div>
-        <div class="service">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-          <h3>Passende Lösung einrichten</h3>
-          <p class="muted">Oft Jira oder ein Service-Portal, manchmal reicht etwas Einfacheres. Schlank und verständlich.</p>
-        </div>
-        <div class="service">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11l2 2 4-4"/></svg></span>
-          <h3>Team mitnehmen</h3>
-          <p class="muted">Kurze Schulungen, Spickzettel und schnelle Hilfe in den ersten Wochen.</p>
-        </div>
-      </div>
+      <table class="run">
+        <caption>Was passiert, was es Ihr Team kostet und was es Sie kostet</caption>
+        <thead><tr><th scope="col">Schritt</th><th scope="col">Was passiert</th><th scope="col">Ihr Aufwand</th><th scope="col">Preis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="step"><i>1</i><b>Erstgespräch</b></span></th><td>Sie schildern, wo es hakt. Sie bekommen eine ehrliche Einschätzung, auch wenn sich ein Projekt nicht lohnt.</td><td data-l="Aufwand">30&nbsp;Min., online</td><td data-l="Preis">kostenlos</td></tr>
+          <tr><th scope="row"><span class="step"><i>2</i><b>Prozess-Check</b></span></th><td>Ein Ablauf Ihrer Wahl wird gemeinsam aufgenommen. Sie erhalten einen Plan mit festem Preis.</td><td data-l="Aufwand">halber Tag mit den Beteiligten</td><td data-l="Preis">249&nbsp;€<small>wird angerechnet</small></td></tr>
+          <tr><th scope="row"><span class="step"><i>3</i><b>Einrichtung</b></span></th><td>Abläufe, Übersichten und Automationen werden eingerichtet und mit Ihren echten Fällen getestet.</td><td data-l="Aufwand">kurze Abstimmungen</td><td data-l="Preis">Festpreis ab 590&nbsp;€</td></tr>
+          <tr><th scope="row"><span class="step"><i>4</i><b>Schulung und Start</b></span></th><td>Kurze Schulung je Rolle, ein Spickzettel und schnelle Hilfe in den ersten Wochen.</td><td data-l="Aufwand">eine Schulung je Rolle</td><td data-l="Preis">im Paket enthalten</td></tr>
+          <tr class="opt"><th scope="row"><span class="step"><i>5</i><b>Betreuung</b></span></th><td>Auf Wunsch: Anpassungen und Fragen im laufenden Betrieb.</td><td data-l="Aufwand">nach Bedarf</td><td data-l="Preis">149&nbsp;€ / Monat<small>monatlich kündbar</small></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="vorgehen-h">
-    <div class="wrap">
-      <div class="head"><h2 id="vorgehen-h">In drei Schritten</h2></div>
-      <ol class="steps">
-        <li><h3>Gespräch</h3><p class="muted">30 Minuten, kostenlos. Sie schildern, wo es hakt, und bekommen eine ehrliche Einschätzung.</p></li>
-        <li><h3>Prozess-Check</h3><p class="muted">Ein Ablauf wird gemeinsam aufgenommen. Sie erhalten einen Plan mit festem Preis.</p></li>
-        <li><h3>Umsetzung</h3><p class="muted">Einrichtung, Test, Schulung und Begleitung – zum vereinbarten Festpreis.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block alt" id="angebote" aria-labelledby="angebote-h">
+  <section class="block" id="angebote" aria-labelledby="angebote-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="angebote-h">Feste Preise. Kein Kleingedrucktes.</h2>
-        <p class="muted">Sie wissen vorher, was Sie bekommen und was es kostet.</p>
+        <h2 id="angebote-h">Preise, die vorher feststehen</h2>
+        <p class="muted">Sie wissen vor dem Start, was Sie bekommen und was es kostet.</p>
       </div>
       <div class="entry">
         <div>
-          <h3>Prozess-Check</h3>
+          <h3>Einstieg: Prozess-Check</h3>
           <p>Ein halber Tag für einen Ablauf Ihrer Wahl. Sie erhalten eine klare Übersicht, was sich verbessern lässt und was es kostet. <span class="credit">Wird bei Auftrag voll angerechnet.</span></p>
         </div>
-        <span class="num">249 €</span>
+        <span class="big">249&nbsp;€</span>
       </div>
       <div class="packages">
         <article class="pkg">
           <h3>Start</h3>
-          <p class="for">Ein Team bis 15 Personen, ein Ablauf – digital und übersichtlich.</p>
+          <p class="for">Ein Team bis 15 Personen, ein Ablauf, digital und übersichtlich.</p>
           <ul>
             <li>Einrichtung von Ablauf und Übersicht</li>
             <li>Bis zu 3 Automationen</li>
             <li>Übersicht für die Leitung</li>
-            <li>Schulung (60 Min.) und Spickzettel</li>
+            <li>Schulung (60&nbsp;Min.) und Spickzettel</li>
           </ul>
-          <div class="pkg-foot"><span class="price">590 €</span><span class="time">ca. 1–2 Wochen</span></div>
+          <div class="pkg-foot"><span class="price">590&nbsp;€</span><span class="time">ca. 1–2 Wochen</span></div>
         </article>
         <article class="pkg rec">
           <h3>Service-Portal</h3>
@@ -344,7 +411,7 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
             <li>Schulung für Team und Leitung</li>
             <li>2 Wochen Begleitung nach dem Start</li>
           </ul>
-          <div class="pkg-foot"><span class="price">1.490 €</span><span class="time">ca. 2–4 Wochen</span></div>
+          <div class="pkg-foot"><span class="price">1.490&nbsp;€</span><span class="time">ca. 2–4 Wochen</span></div>
         </article>
         <article class="pkg">
           <h3>Betrieb im Wandel</h3>
@@ -354,50 +421,40 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
             <li>Als Festpreis angeboten</li>
             <li>Schrittweise Einführung</li>
           </ul>
-          <div class="pkg-foot"><span class="price">ab 2.900 €</span><span class="time">nach Umfang</span></div>
+          <div class="pkg-foot"><span class="price">ab 2.900&nbsp;€</span><span class="time">nach Umfang</span></div>
         </article>
       </div>
       <div class="more">
-        <div><div><h3>Betreuung</h3><p class="muted">Bis 3 Std. im Monat, monatlich kündbar.</p></div><strong>149 € / Monat</strong></div>
-        <div><div><h3>Einzelne Aufgaben</h3><p class="muted">Alles, was in kein Paket passt.</p></div><strong>55 € / Std.</strong></div>
+        <div><div><h3>Betreuung</h3><p class="muted">Bis 3 Std. im Monat, monatlich kündbar.</p></div><strong>149&nbsp;€ / Monat</strong></div>
+        <div><div><h3>Einzelne Aufgaben</h3><p class="muted">Alles, was in kein Paket passt.</p></div><strong>55&nbsp;€ / Std.</strong></div>
       </div>
       <p class="note">Alle Preise netto. Softwarelizenzen sind nicht enthalten.</p>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="beispiel-h">
+  <section class="block alt" aria-labelledby="beispiel-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="beispiel-h">So kann es aussehen</h2>
-        <p class="muted">Service-Anfragen in einem technischen Betrieb – typischer Ablauf zur Veranschaulichung.</p>
+        <h2 id="beispiel-h">Service-Anfragen vorher und nachher</h2>
+        <p class="muted">Typischer Ablauf in einem technischen Betrieb, zur Veranschaulichung. Kein Kundenprojekt.</p>
       </div>
       <div class="ba">
-        <div class="before">
-          <h3>Vorher</h3>
-          <ul class="muted">
-            <li>Anfragen in drei Postfächern und am Telefon</li>
-            <li>Stand nur durch Nachfragen bekannt</li>
-            <li>Leitung merkt Probleme erst bei Beschwerden</li>
-          </ul>
-        </div>
-        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 20h26M24 11l9 9-9 9"/></svg></div>
-        <div class="after">
-          <h3>Nachher</h3>
-          <ul>
-            <li>Ein Eingang für alle Anfragen</li>
-            <li>Jeder Fall mit Zuständigkeit und Frist</li>
-            <li>Übersicht für die Leitung auf einen Blick</li>
-          </ul>
-        </div>
+        <div class="ba-row ba-head" aria-hidden="true"><span>Vorher</span><span></span><span>Nachher</span></div>
+        <div class="ba-row"><span class="was"><span class="sr">Vorher: </span>Anfragen in drei Postfächern und am Telefon</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Ein Eingang für alle Anfragen</span></div>
+        <div class="ba-row"><span class="was">Stand nur durch Nachfragen bekannt</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Jeder Fall mit Zuständigkeit und Frist</span></div>
+        <div class="ba-row"><span class="was">Leitung merkt Probleme erst bei Beschwerden</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14h18M16 7l7 7-7 7"/></svg><span class="ist">Übersicht für die Leitung auf einen Blick</span></div>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="fragen" aria-labelledby="fragen-h">
-    <div class="wrap">
-      <div class="head"><h2 id="fragen-h">Häufige Fragen</h2></div>
+  <section class="block" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <h2 id="fragen-h">Häufige Fragen</h2>
+        <p class="muted">Ihre Frage fehlt? <a href="#kontakt">Schreiben Sie uns.</a></p>
+      </div>
       <div class="faq">
-        <details><summary>Was kostet das?</summary><p>Das Erstgespräch ist kostenlos. Der Prozess-Check kostet 249 € netto und wird bei Auftrag voll angerechnet. Pakete gibt es ab 590 €, ein Service-Portal für 1.490 €.</p></details>
+        <details><summary>Was kostet das?</summary><p>Das Erstgespräch ist kostenlos. Der Prozess-Check kostet 249&nbsp;€ netto und wird bei Auftrag voll angerechnet. Pakete gibt es ab 590&nbsp;€, ein Service-Portal für 1.490&nbsp;€.</p></details>
         <details><summary>Wie lange dauert es?</summary><p>Ein Check dauert einen halben Tag. Eine kleine Umsetzung ist meist in zwei bis vier Wochen startklar.</p></details>
         <details><summary>Müssen wir Jira nutzen?</summary><p>Nein. Empfohlen wird, was zu Ihrem Betrieb passt. Wenn eine einfachere Lösung reicht, sagen wir Ihnen das.</p></details>
         <details><summary>Wie viel Zeit braucht unser Team?</summary><p>Für den Check etwa einen halben Tag mit den Beteiligten. Danach kurze Abstimmungen und eine Schulung je Rolle.</p></details>
@@ -413,12 +470,40 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
     <div class="contact">
       <div>
         <h2>Erzählen Sie uns, wo es hakt.</h2>
-        <p class="lead">Kurze Nachricht genügt. Sie bekommen innerhalb von zwei Werktagen einen Terminvorschlag für ein 30-Minuten-Gespräch.</p>
+        <p class="lead">Zwei, drei Sätze genügen. Sie bekommen innerhalb von zwei Werktagen einen Terminvorschlag für ein 30‑Minuten‑Gespräch.</p>
+        <div class="mailline">
+          <small>Direkt per E-Mail</small>
+          <div><a id="mail" href="mailto:Propero@outlook.de">Propero@outlook.de</a><button class="copy" type="button" data-target="mail">Adresse kopieren</button></div>
+          <p class="status" id="copy-status" aria-live="polite"></p>
+        </div>
       </div>
-      <div class="card">
-        <div class="line"><small>E-Mail</small><div><span id="mail">Propero@outlook.de</span><button class="copy" id="copy-mail" type="button" data-target="mail">Kopieren</button></div></div>
-        <p class="status" id="copy-status" aria-live="polite"></p>
-      </div>
+
+      <form class="form" id="anfrage" novalidate>
+        <h3>Anfrage schreiben</h3>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Ihr Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" placeholder="z. B. Anna Weber">
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-firma">Firma <span>(optional)</span></label>
+            <input id="f-firma" name="firma" type="text" autocomplete="organization" placeholder="z. B. Muster Maschinenbau GmbH">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-mail">Ihre E-Mail</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="e-mail" placeholder="name@firma.de">
+          <p class="err" id="e-mail"></p>
+        </div>
+        <div class="field">
+          <label for="f-text">Wo hakt es?</label>
+          <textarea id="f-text" name="nachricht" required aria-describedby="e-text" placeholder="z. B. Service-Anfragen kommen über drei Postfächer, keiner weiß, wer zuständig ist …"></textarea>
+          <p class="err" id="e-text"></p>
+        </div>
+        <button class="btn btn-go" type="submit">Anfrage als E-Mail öffnen</button>
+        <p class="hint">Der Knopf öffnet Ihr E-Mail-Programm mit dem fertigen Text. Diese Seite speichert nichts.</p>
+      </form>
     </div>
   </div>
 </div>
@@ -446,7 +531,8 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
           <h4>3. Verschlüsselung</h4>
           <p>Diese Website nutzt eine SSL/TLS-Verschlüsselung. Sie erkennen das am Schloss-Symbol und an „https://“ in der Adresszeile.</p>
 
-          <h4>4. Kontakt per E-Mail</h4>
+          <h4>4. Kontakt per E-Mail und Anfrageformular</h4>
+          <p>Das Anfrageformular auf dieser Seite sendet keine Daten an uns oder an Dritte. Es öffnet lediglich Ihr eigenes E-Mail-Programm mit einer vorausgefüllten Nachricht, die Sie selbst abschicken.</p>
           <p>Wenn Sie uns eine E-Mail schreiben, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse, Firma, Inhalt der Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist die Anbahnung oder Durchführung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) bzw. unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Für E-Mails nutzen wir den Dienst Outlook.com der Microsoft Ireland Operations Limited, Irland. Dabei kann eine Übermittlung in die USA nicht ausgeschlossen werden; Microsoft ist nach dem EU-US Data Privacy Framework zertifiziert. Wir löschen Ihre Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.</p>
 
           <h4>5. Cookies, Analyse und externe Inhalte</h4>
@@ -459,31 +545,61 @@ footer { padding-block: 40px 56px; display: grid; gap: 24px; font-size: .9rem; c
           <h4>7. Keine Pflicht zur Angabe, keine automatisierten Entscheidungen</h4>
           <p>Sie sind nicht verpflichtet, uns Daten mitzuteilen. Ohne Angaben können wir Ihre Anfrage jedoch nicht beantworten. Eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
 
-          <p class="stand">Stand: Oktober 2026</p>
+          <p class="muted">Stand: November 2026</p>
         </div>
       </details>
     </div>
   </div>
-  <p>Das Angebot richtet sich ausschließlich an Unternehmen. Jira ist eine Marke von Atlassian; look-eight ist ein unabhängiger Dienstleister. © 2026 look-eight</p>
+  <p>Das Angebot richtet sich ausschließlich an Unternehmen. Jira ist eine Marke von Atlassian; look-eight ist ein unabhängiger Dienstleister. © 2026 <span translate="no">look-eight</span></p>
 </footer>
 
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 <script>
-  const status = document.getElementById('copy-status');
+  var status = document.getElementById('copy-status');
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      const el = document.getElementById(btn.dataset.target);
-      const text = el.textContent.trim();
-      const selectIt = function () {
-        const range = document.createRange();
+      var el = document.getElementById(btn.dataset.target);
+      var text = el.textContent.trim();
+      var selectIt = function () {
+        var range = document.createRange();
         range.selectNodeContents(el);
-        const sel = window.getSelection();
+        var sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        status.textContent = 'Markiert – jetzt mit Strg+C bzw. ⌘+C kopieren.';
+        status.textContent = 'Markiert. Jetzt mit Strg+C bzw. ⌘+C kopieren.';
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { status.textContent = 'Kopiert: ' + text; }).catch(selectIt);
       } else { selectIt(); }
     });
   });
+
+  var form = document.getElementById('anfrage');
+  var checks = [
+    ['f-name', 'e-name', function (v) { return v.trim() ? '' : 'Bitte geben Sie Ihren Namen an.'; }],
+    ['f-mail', 'e-mail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Bitte eine gültige E-Mail-Adresse angeben, z. B. name@firma.de.'; }],
+    ['f-text', 'e-text', function (v) { return v.trim().length >= 10 ? '' : 'Bitte beschreiben Sie kurz, worum es geht (mindestens ein Satz).'; }]
+  ];
+  function check(c) {
+    var input = document.getElementById(c[0]);
+    var msg = c[2](input.value);
+    document.getElementById(c[1]).textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  checks.forEach(function (c) {
+    document.getElementById(c[0]).addEventListener('blur', function () { if (this.value) check(c); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    checks.forEach(function (c) { if (!check(c) && !firstBad) firstBad = document.getElementById(c[0]); });
+    if (firstBad) { firstBad.focus(); return; }
+    var f = form.elements;
+    var subject = 'Anfrage über look-eight' + (f.firma.value.trim() ? ' – ' + f.firma.value.trim() : '');
+    var body = f.nachricht.value.trim() + '\n\n' + f.name.value.trim() + (f.firma.value.trim() ? '\n' + f.firma.value.trim() : '') + '\n' + f.email.value.trim();
+    window.location.href = 'mailto:Propero@outlook.de?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
 </script>
+</body>
+</html>
